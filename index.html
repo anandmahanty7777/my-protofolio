@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title> Portfolio </title>
+<style>
+  /* Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #e0e0e0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Particle canvas container */
+  #particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: saturate(180%) blur(12px);
+    background: rgba(15, 32, 39, 0.75);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.6);
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 {
+    color: #d4af37; /* Premium gold */
+    font-weight: 900;
+    font-size: 2.8rem;
+    letter-spacing: 2.5px;
+    font-family: 'Poppins', sans-serif;
+  }
+  nav a {
+    color: #bbb;
+    margin-left: 35px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -8px;
+    left: 0;
+    background-color: #d4af37; /* gold underline */
+    transition: width 0.3s ease;
+  }
+  nav a:hover,
+  nav a.active {
+    color: #d4af37;
+  }
+  nav a:hover::after,
+  nav a.active::after {
+    width: 100%;
+  }
+  main {
+    max-width: 950px;
+    margin: 80px auto 100px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 5;
+  }
+  section {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    backdrop-filter: saturate(180%) blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+    padding: 50px 60px;
+    margin-bottom: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    opacity: 0;
+    transform: translateY(40px);
+    animation-fill-mode: forwards;
+    animation-duration: 0.75s;
+    animation-timing-function: cubic-bezier(0.4,0,0.2,1);
+  }
+  section:last-child {
+    margin-bottom: 0;
+  }
+  section:nth-child(1) { animation-name: fadeIn; animation-delay: 0.3s; }
+  section:nth-child(2) { animation-name: fadeIn; animation-delay: 0.55s; }
+  section:nth-child(3) { animation-name: fadeIn; animation-delay: 0.8s; }
+  section:nth-child(4) { animation-name: fadeIn; animation-delay: 1.05s; }
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  h2 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #d4af37; /* Gold heading */
+    margin-bottom: 30px;
+    letter-spacing: 1.5px;
+    font-family: 'Poppins', sans-serif;
+    border-bottom: 3px solid #b7962f; /* darker gold */
+    padding-bottom: 12px;
+    width: fit-content;
+  }
+  p {
+    font-size: 1.25rem;
+    color: #dcdcdc;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul li {
+    font-size: 1.2rem;
+    color: #f0e7c9;
+    background: rgba(212, 175, 55, 0.25); /* transparent gold */
+    padding: 15px 25px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+    font-weight: 700;
+    transition: background 0.3s ease, color 0.3s ease;
+    cursor: default;
+  }
+  ul li:hover {
+    background: #d4af37;
+    color: #1a1500;
+    box-shadow: 0 12px 35px #d4af37;
+  }
+  .projects li {
+    background: rgba(183, 150, 47, 0.3);
+  }
+  .projects li:hover {
+    background: #b7962f;
+    color: #1a1500;
+  }
+  .contact-info p {
+    font-size: 1.25rem;
+    color: #f2ebc9;
+    margin-bottom: 15px;
+  }
+  .contact-info a {
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+  }
+  .contact-info a:hover {
+    color: #f7e79c;
+  }
+  footer {
+    text-align: center;
+    padding: 28px 20px;
+    background: rgba(15, 32, 39, 0.85);
+    color: #a79f7c;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 5;
+  }
+  /* Profile Image */
+  .profile-pic {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid rgba(212, 175, 55, 0.85);
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 35px;
+    box-shadow: 0 8px 35px rgba(212, 175, 55, 0.75);
+    transition: transform 0.3s ease;
+  }
+  .profile-pic:hover {
+    transform: scale(1.05) rotate(3deg);
+  }
+  /* Responsive */
+  @media (max-width: 600px) {
+    header {
+      flex-direction: column;
+      align-items: center;
+    }
+    nav a {
+      margin-left: 15px;
+      margin-right: 15px;
+    }
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      margin-bottom: 20px;
+    }
+    section {
+      padding: 30px 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<header>
+  <h1>Anand</h1>
+  <nav>
+    <a href="#home" class="active">Home</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <img class="profile-pic
+  " src="images/myphoto.jpg.jpg" alt="no image">
+    <h2>Welcome</h2>
+    <p>I'm <b>Anand mahanty</b>, a passionate Web Developer and Designer specializing in creating interactive and elegant digital experiences. With a deep focus on modern technologies and user-centric design, I craft websites and applications that stand out.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML5, CSS3, JavaScript (ES6+)</li>
+      <li>React, Vue.js Frameworks</li>
+      <li>Node.js, Express.js Backend</li>
+      <li>Responsive & Mobile-first Design</li>
+      <li>Modern CSS Techniques & Animations</li>
+      <li>Version Control with Git & GitHub</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li><strong>3D Portfolio Website</strong>— Created a visually engaging portfolio with 3D animations and smooth user interface.</li>
+      <li><strong>Weather App</strong> — Developed a dynamic weather application with real-time API integration and responsive UI.</li>
+      <li><strong>Task Manager</strong> — Built a comprehensive to-do list app featuring drag-and-drop and local storage support.</li>
+       <li><strong>ImageSlider</strong> — created a 3D imageslider on part of going webdevelopment. This project demonstrates my growing proficiency  with a special focus on CSS 3D transforms and JavaScript-based interactivity.
+  </li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p>Email: <a href=></a>anandmahanty7777@gmail.com</p>
+      <p>Phone: +1 254 785 245</p>
+      <p>LinkedIn: <a href=https://www.linkedin.com/feed/ target="_blank" rel="noopener">https://www.linkedin.com/feed/</a></p>
+      <p>GitHub: <a href= https://github.com/anandmahanty7777 target="_blank" rel="noopener">https://github.com/anandmahanty7777</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 anand mahanty. All rights reserved.
+</footer>
+
+<script>
+  // Update nav link active state on scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 90;
+      if (pageYOffset >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href').substring(1) === current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+<!-- Particle JS library for background animation -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+  particlesJS('particles-js',
+    {
+      "particles": {
+        "number": {
+          "value": 40,
+          "density": {
+            "enable": true,
+            "value_area": 1000
+          }
+        },
+        "color": {
+          "value": "#d4af37" /* gold color */
+        },
+        "shape": {
+          "type": "circle"
+        },
+        "opacity": {
+          "value": 0.15,
+          "random": true
+        },
+        "size": {
+          "value": 5,
+          "random": true
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#d4af37",
+          "opacity": 0.05,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 1.5,
+          "direction": "none",
+          "random": true,
+          "straight": false,
+          "out_mode": "out"
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": {
+            "enable": true,
+            "mode": "grab"
+          },
+          "onclick": {
+            "enable": false
+          }
+        },
+        "modes": {
+          "grab": {
+            "distance": 140,
+            "line_linked": {
+              "opacity": 0.1
+            }
+          }
+        }
+      },
+      "retina_detect": true
+    }
+  );
+</script>
+
+</body>
+</html>
